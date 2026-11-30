@@ -44,8 +44,11 @@ and [cross-repo analysis](scanning.md#cross-repo-fleet-analysis) surface.
 
 Choose with `--llm-provider`:
 
-- **`claude`** (default) — Anthropic. Default model `claude-opus-4-8`.
-- **`openai`** — OpenAI / Codex. Default model `gpt-5-codex`.
+- **`claude`** (default) — Anthropic. Default model `claude-opus-5-5`.
+- **`openai`** — OpenAI / Codex. Unless you pass `--llm-model`, the `codex` CLI uses
+  its own default model; the API backend defaults to `gpt-6.2-sol`.
+
+Before 1.1.0 the defaults were `claude-opus-4-8` and `gpt-5-codex`.
 
 `--llm-model` passes any model ID through verbatim, so you're never limited to a
 hardcoded list.
@@ -96,8 +99,29 @@ The API backends send only the evidence pack and never run tools.
 
 ## Tuning
 
-- `--llm-effort {low,medium,high,xhigh,max}` — reasoning effort (default `high`). For OpenAI, `xhigh`/`max` clamp to `high`.
-- `--llm-speed {standard,fast}` — Fast mode (~2.5× output) on Claude Opus 4.8/4.7 via the API backend; ignored elsewhere.
+- `--llm-effort {low,medium,high,xhigh,max}` — reasoning effort (default `high`). A Claude
+  model without the level gets the nearest lower one it supports (the 4.6 models have no
+  `xhigh`; Haiku 4.5 runs without effort). For OpenAI, `xhigh`/`max` clamp to `high`.
+- `--llm-speed {standard,fast}` — Fast mode (up to 2.5× output) via the Claude API backend
+  on Opus 5.5 and Fable 5.2, and on Opus 5 as a research preview; ignored elsewhere.
+
+## Refusals and fallback
+
+A model's safeguards can decline a request. AttackMap reports that as a refusal with its
+category and explanation (1.1.0+), and the scan continues without that LLM output.
+
+On the Claude API backend, `--llm-fallback` (on by default) lets the API rerun a declined
+request on a fallback model chosen for the refusal category, in the same call. It applies
+to Fable 5.2/5.1, Opus 5.5/5 and Sonnet 5.5, and the result names the model that answered.
+Turn it off with `--no-llm-fallback`.
+
+## Extension options
+
+Installed LLM extensions can declare settings of their own, passed with
+`--llm-option KEY=VALUE` (repeatable). `attackmap capabilities` lists the keys and their
+allowed values, and an unknown key or value stops the run before the scan starts. The
+[macOS app](gui.md) shows them as pickers next to the model. See
+[Extending AttackMap](sdk.md#extending-the-cli-and-llm-runs).
 
 ## Example
 

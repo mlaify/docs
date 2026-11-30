@@ -316,6 +316,38 @@ keep such tests close to your pinned core version. The official plugins
 (e.g. `attackmap-analyzer-python`, `attackmap-analyzer-go`) are working
 templates.
 
+## Extending the CLI and LLM runs
+
+From 1.1.0, two more entry-point groups let a separately installed package extend
+AttackMap without forking it:
+
+- **`attackmap.cli`**: a callable `register(app: typer.Typer) -> None` that adds commands
+  to the `attackmap` CLI. An extension can only add commands; one that reuses an
+  existing name is ignored.
+- **`attackmap.llm`**: an object (or a no-argument class) with any of these optional members:
+  - `llm_options: dict[str, dict]`: the `--llm-option KEY=VALUE` keys it understands,
+    each `{"description": str, "choices": [...]}` (choices optional). Unknown keys and
+    values are rejected before a scan starts.
+  - `validate_llm_run(*, provider, backend, model, options) -> None`: raise `ValueError`
+    to stop a run with a message.
+  - `codex_args(*, model, options) -> list[str]`: extra arguments for `codex exec`.
+  - `refusal_hint(*, model, category) -> str | None`: a sentence added to a Claude
+    refusal message.
+
+```toml
+[project.entry-points."attackmap.cli"]
+mytools = "my_package.cli:register"
+
+[project.entry-points."attackmap.llm"]
+mytools = "my_package.llm:Hooks"
+```
+
+`attackmap capabilities` lists the extensions that loaded and the LLM options they
+declare. Extensions are never official plugins, so trusted-only mode loads none of them:
+`ATTACKMAP_TRUSTED_ANALYZERS_ONLY=1` blocks both groups, and `analyze
+--trusted-analyzers-only` blocks the LLM hooks for that run (extension commands are
+registered before options are read, so only the environment variable keeps them out).
+
 ## Conventions
 
 - **Precision over recall.** Validate every heuristic against real

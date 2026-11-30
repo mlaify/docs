@@ -59,16 +59,16 @@ them from `attackmap analyze --help` and hides or drops what your CLI lacks.
 | Local / OpenAI-compatible LLM endpoint | `--llm-provider local`, `--llm-base-url` | 0.8.0 | ✓ |
 | Versioned report schema (`schema_version`, frozen snapshots) | `attackmap-report.json` (1.1.0 in 0.8.0, 1.2.0 in 0.10.0) | 0.8.0 | |
 | Analyzer SDK 1.0: `requires_core`, conformance helper | `AnalyzerMetadata.requires_core`, `attackmap.sdk.testing.assert_conforms` | 0.8.0 | |
+| Benchmark precision floor | `precision_floor` in the benchmark manifest; `attackmap bench` fails under it | 1.0.0 | |
+| Refusal fallback (Claude API backend) | `--llm-fallback` / `--no-llm-fallback` | 1.1.0 | |
+| Settings for installed LLM extensions | `--llm-option KEY=VALUE`; `attackmap capabilities` lists them under `extensions` | 1.1.0 | ✓ |
+| CLI and LLM extension points | `attackmap.cli` / `attackmap.llm` entry points (see [Analyzer SDK](sdk.md#extending-the-cli-and-llm-runs)) | 1.1.0 | ✓ |
 
 The macOS app treats the whole verify jury as one capability and enables it
 when the CLI has `--verify-votes` (0.4.16). `--hunt-lenses`, `--hunt-rounds`
 and `--hunt-budget` need 0.4.17 and 0.4.18, so on a 0.4.16 CLI leave those
 at their defaults.
 
-## Unreleased (on `main`, after 0.10.0) {#unreleased-on-main-after-0431}
+## Unreleased (on `main`, after 1.1.0) {#unreleased-on-main-after-0431}
 
-These are in the changelog's `[Unreleased]` section and ship in the next release.
-
-| Feature | Command / flag |
-|---|---|
-| Benchmark precision floor | `precision_floor` in the benchmark manifest; `attackmap bench` fails under it |
+Nothing yet: `main` matches the 1.1.0 release.

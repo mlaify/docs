@@ -1,13 +1,13 @@
 ---
 title: "SDK reference"
-description: "Every public name in attackmap.sdk at v0.10.0: the analyzer protocol, the signal models and their fields, the allowed values, and the filesystem helpers."
+description: "Every public name in attackmap.sdk at v1.1.0: the analyzer protocol, the signal models and their fields, the allowed values, and the filesystem helpers."
 weight: 110
 group: "Extending"
-source: "https://github.com/mlaify/AttackMap/tree/v0.10.0/src/attackmap/sdk"
+source: "https://github.com/mlaify/AttackMap/tree/v1.1.0/src/attackmap/sdk"
 ---
 
 {{< callout type="note" >}}
-Generated from `attackmap.sdk` at [v0.10.0](https://github.com/mlaify/AttackMap/tree/v0.10.0/src/attackmap/sdk) by
+Generated from `attackmap.sdk` at [v1.1.0](https://github.com/mlaify/AttackMap/tree/v1.1.0/src/attackmap/sdk) by
 `scripts/gen-attackmap-sdk-reference.py`. Anything importable from `attackmap.sdk` is
 the stable analyzer contract; anything else in `attackmap` is internal. The
 [Analyzer SDK](sdk.md) guide explains how the pieces fit together.
@@ -592,7 +592,7 @@ frozenset of 18: `.attackmap`, `.attackmap-gui`, `.git`, `.mypy_cache`, `.next`,
 ### `iter_repo_files` {#iter_repo_files}
 
 ```python
-def iter_repo_files(root: str | Path, *, suffixes: Collection[str] | None = None, names: Collection[str] | None = None, skip_dirs: Collection[str] = frozenset({'node_modules', '.pytest_cache', '.tox', 'target', '.next', '.attackmap-gui', '.attackmap', 'bower_components', 'venv', 'build', 'out', '.turbo', '.venv', '__pycache__', '.git', 'vendor', '.mypy_cache', 'dist'}), max_bytes: int | None = None, include_tests: bool = True, on_skip: Callable[[Path, str], None] | None = None) -> Iterator[Path]
+def iter_repo_files(root: str | Path, *, suffixes: Collection[str] | None = None, names: Collection[str] | None = None, skip_dirs: Collection[str] = frozenset({'.mypy_cache', 'node_modules', 'dist', '.tox', 'vendor', '.turbo', '.venv', '.pytest_cache', 'target', '__pycache__', 'venv', '.attackmap-gui', 'bower_components', '.next', 'out', '.git', '.attackmap', 'build'}), max_bytes: int | None = None, include_tests: bool = True, on_skip: Callable[[Path, str], None] | None = None) -> Iterator[Path]
 ```
 
 Yield the repo's regular files, sorted and depth-first.

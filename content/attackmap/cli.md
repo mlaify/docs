@@ -89,10 +89,12 @@ matching analyzer and abort on the first failure.
 | `--remediate` | Review-first remediation suggestions. |
 | `--llm-provider {claude,openai,local}` | Provider (default `claude`). `local` is an OpenAI-compatible server on this machine or network: Ollama, llama.cpp, vLLM or LM Studio (0.8.0+). |
 | `--llm-base-url <url>` | With `--llm-provider local`: the server's OpenAI-compatible base URL (default `http://127.0.0.1:11434/v1`, Ollama) (0.8.0+). |
-| `--llm-model <id>` | Model ID (pass-through). Defaults: `claude-opus-4-8` / `gpt-5-codex`. |
-| `--llm-effort {low,medium,high,xhigh,max}` | Reasoning effort (default `high`). |
+| `--llm-model <id>` | Model ID, passed through as given. Defaults (1.1.0+): `claude-opus-5-5`; for OpenAI, the `codex` CLI's own default model (API backend: `gpt-6.2-sol`). Earlier releases: `claude-opus-4-8` / `gpt-5-codex`. |
+| `--llm-effort {low,medium,high,xhigh,max}` | Reasoning effort (default `high`). A Claude model without the level gets the nearest lower one it supports (1.1.0+). |
 | `--llm-backend {auto,api,cli}` | Force a backend (default `auto`). |
-| `--llm-speed {standard,fast}` | Fast mode (Claude Opus 4.8/4.7, API backend). |
+| `--llm-speed {standard,fast}` | Fast mode, Claude API backend: Opus 5.5 and Fable 5.2, and Opus 5 as a research preview (1.1.0+; earlier: Opus 4.8/4.7). |
+| `--llm-fallback` / `--no-llm-fallback` | Claude API backend: if a model's safeguards decline a request, let the API rerun it on a fallback model chosen for the refusal category (Fable 5.2/5.1, Opus 5.5/5, Sonnet 5.5). On by default; the output names the model that answered (1.1.0+). |
+| `--llm-option KEY=VALUE` | A setting for an installed LLM extension, repeatable. Keys and allowed values come from the extensions; `attackmap capabilities` lists them (1.1.0+). See [Extending AttackMap](sdk.md#extending-the-cli-and-llm-runs). |
 
 See [AI review](llm.md) for details and credential resolution.
 
