@@ -62,6 +62,14 @@ shell's `PATH`, then in `/opt/homebrew/bin`, `/usr/local/bin` and
   (`--hunt --verify`), Remediate (`--remediate`) and Triage (`--triage`).
   Provider (Claude or OpenAI · Codex), model, reasoning and a Fast toggle apply
   to all of them. API keys are stored in your login Keychain.
+- **Model pickers** (1.1.0): when the installed `attackmap` can list the models your
+  credentials can use (an `llm-models` command from an installed extension), the
+  pickers show them; otherwise they show the current models, with Opus 5.5 as the
+  default. **Custom model ID…** takes any ID, and OpenAI's **Codex default** leaves
+  the choice to the `codex` CLI. ↻ reloads the list.
+- **Extension options** (1.1.0): settings that installed LLM extensions declare appear
+  as pickers next to the model and are passed as `--llm-option`. **Default** leaves
+  the extension's own default.
 - **Verify jury** for Hunt + verify: votes (`--verify-votes`), lenses
   (`--hunt-lenses`), rounds (`--hunt-rounds`) and a token budget
   (`--hunt-budget`).
@@ -73,7 +81,9 @@ shell's `PATH`, then in `/opt/homebrew/bin`, `/usr/local/bin` and
   shows what's new and what's resolved since the previous scan.
 - **Result views**: Overview, Findings, Exploitability, Attack paths, Attack
   surface, Diagrams (Mermaid, rendered offline), Review and AI Review.
-- **Recent scans** and **Settings** (CLI path, API keys).
+- **Recent scans** and **Settings** (CLI path, API keys). If you have more than one
+  `attackmap` installed (say, the Homebrew one and a uv or pipx copy with extensions),
+  set **attackmap CLI → Path** to the one you want the app to use.
 
 ### Where output goes
 
