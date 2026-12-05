@@ -279,8 +279,9 @@ The motion area is easiest to draw in your NVR (ONVIF), which sets `motion.mask`
 
 ### Address, DNS and hostname (after a reboot)
 
-By default the camera takes its address from DHCP. These settings change only with
-`camcfg net set`, which checks them as a whole (`camcfg set net.mode …` is refused):
+By default the camera takes its address from DHCP. An admin changes these settings on the web
+UI's **Network** page, or over SSH with `camcfg net set`, which checks them as a whole
+(`camcfg set net.mode …` is refused):
 
 | Key | Values | Default |
 |---|---|---|
@@ -305,10 +306,23 @@ The address must be in CAM_NET, the subnet the image was built for, because the 
 address there. Without `dns`, a static camera can't resolve NTP server names (`time.ntp` takes
 addresses too).
 
-**A change only takes effect at the next reboot, and you must confirm it.** After that reboot, the
-camera keeps the new settings only if you run `camcfg net confirm` (over SSH, at the new address)
-within 10 minutes. Otherwise it puts the previous settings back and reboots. `camcfg net revert`
-does the same at once. Setting the previous values again also cancels the change.
+**A change only takes effect at the next reboot, and you must keep it.** After that reboot, the
+camera keeps the new settings only if you keep them within 10 minutes: press **Keep** on the
+Network page, opened at the camera's new address, or run `camcfg net confirm` over SSH. Otherwise
+it puts the previous settings back and reboots. **Go back now** on the page does the same at once
+(over SSH: `camcfg net revert`, then `reboot`). Before the reboot, `camcfg net revert` or setting
+the previous values again cancels the change.
+
+On the Network page:
+
+1. Choose **DHCP** or **Static**. For static, enter the address with its prefix length
+   (`192.0.2.10/24`) and the gateway. DNS servers are optional, separated by commas.
+2. **Save.** The page then shows the saved change. Tick **Reboot now** and press **Reboot**, or
+   reboot later. **Cancel the change** drops it before the reboot.
+3. After the reboot, open `https://<new-address>/ui/network` and press **Keep**. The page shows
+   how many minutes are left.
+
+A new address also has to be changed in your NVR (ONVIF and RTSP).
 
 **A static address is checked at every boot.** First the camera checks that no other device
 answers for the address. Then, once the address is set, it waits up to 60 seconds for the gateway
@@ -316,4 +330,4 @@ to answer. If either check fails:
 - if the change is still waiting for confirmation: the previous settings come back immediately;
 - otherwise: the camera uses DHCP for that boot and keeps your settings.
 
-`/run/net-status` says which of these happened and why.
+The Network page and `/run/net-status` say which of these happened and why.

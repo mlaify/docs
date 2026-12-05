@@ -43,6 +43,9 @@ images for other SigmaStar chips must never be booted on this camera.
 - **Microphone:** G.711 audio on the RTSP streams.
 - **JPEG snapshots** at `/snapshot.jpg`.
 - **Time:** NTP and a time zone with daylight saving rules.
+- **Network:** DHCP or a static address, DNS servers and a host name, from the web UI's
+  **Network** page or over SSH. A change is tried after a reboot and goes back by itself unless
+  you keep it within 10 minutes.
 - **Signed firmware updates** from the web UI or over SSH.
 - **SSH** (Dropbear, keys only, post-quantum key exchange).
 - **No shared credentials:** an image has no accounts or keys. You claim each camera after
@@ -51,8 +54,6 @@ images for other SigmaStar chips must never be booted on this camera.
 ## What doesn't
 
 - **Two-way talk.** This camera doesn't support it.
-- **Network settings.** The camera gets its address by DHCP. Setting a static address is
-  planned, not built. Use a DHCP reservation on your router.
 - **90° rotation.** Mirror and flip (180°) work; 90° is planned.
 - **RTP over UDP.** RTSP clients must use TCP.
 - **HTTPS on one subnet.** The camera's certificate authority is limited to the subnet the image
