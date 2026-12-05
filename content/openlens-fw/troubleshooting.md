@@ -1,6 +1,6 @@
 ---
 title: "Troubleshooting"
-description: "Where to look, and what to do when the camera looks unclaimed, HTTPS fails, the NVR can't connect, or video stops."
+description: "Where to look, and what to do when the camera looks unclaimed, HTTPS fails, a network change goes wrong, the NVR can't connect, or video stops."
 weight: 20
 group: "Reference"
 ---
@@ -111,6 +111,27 @@ camcfg tls show
 - `camcfg tls init failed` or `renew failed`, mentioning "not an address in" your CAM_NET: the
   address is outside the CA's range. See above.
 - `no /etc/cam/tls.on`: the image was built without HTTPS.
+
+## curl, Python or Home Assistant refuse the certificate
+
+With the camera's CA trusted, browsers connect but OpenSSL 3 clients fail with
+`permitted subtree violation`. Firmware before December 2026 named its certificate with the bare
+IP address, which OpenSSL 3 checks against the CA's no-DNS-names rule. Update the firmware: at
+its next start the camera issues a certificate named `camera <IP>`, with the same key and CA, so
+there is nothing to trust again. `logread | grep camtls` shows `renew subject` once.
+
+```sh
+curl --cacert camera-ca.crt -o /dev/null -w '%{http_code}\n' https://<camera-ip>/ui/   # 401: TLS is fine
+```
+
+## Lost the camera after a network change
+
+- **Within 10 minutes of the reboot:** if nobody pressed **Keep**, the camera puts the previous
+  settings back, reboots, and is back at its previous address about a minute later.
+- **A static address that another device has, or whose gateway doesn't answer:** a change still
+  on trial goes back at once. Settings you already kept stay, but the camera uses DHCP for that
+  boot: find it in your router's DHCP leases. The **Network** page (or `cat /run/net-status`)
+  says why.
 
 ## Synology Surveillance Station says "HTTPS: Not Supported"
 

@@ -45,7 +45,9 @@ The partition layout is in
 - [Sign it](signing-and-update-keys.md) into a `.camfw` package.
 - Put the camera on a **network only you use**: a separate VLAN or a direct cable. After the
   install the camera is unclaimed, and anyone who reaches it first can claim it.
-- Give it a **DHCP reservation**. The camera only uses DHCP. For HTTPS, the address must be
+- Give it a **DHCP reservation**. A new install uses DHCP; after the claim you can set a static
+  address ([Settings reference](settings-reference.md#address-dns-and-hostname-after-a-reboot)).
+  For HTTPS, the address must be
   in the subnet the image was built for, CAM_NET (see
   [HTTPS and the camera CA](https-and-the-camera-ca.md)).
 
