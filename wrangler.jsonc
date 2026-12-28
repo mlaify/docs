@@ -52,6 +52,14 @@
     {
       "pattern": "docs.cannotfindme.com",
       "custom_domain": true
+    },
+    {
+      "pattern": "docs.matthewd.xyz",
+      "custom_domain": true
+    },
+    {
+      "pattern": "docs.matthewd.org",
+      "custom_domain": true
     }
   ],
 
