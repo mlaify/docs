@@ -48,6 +48,10 @@
     {
       "pattern": "docs.tffhrtp.org",
       "custom_domain": true
+    },
+    {
+      "pattern": "docs.cannotfindme.com",
+      "custom_domain": true
     }
   ],
 
